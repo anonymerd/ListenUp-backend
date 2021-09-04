@@ -83,6 +83,7 @@ const getLikedSongs = async (req, res) => {
       try {
         // Getting the user info
         const user = await User.getUserInfo(payload.email);
+        console.log(user.likedSongs);
 
         // Using Youtube Music API to fetch song data from Youtube.
         const api = new YoutubeMusicApi();
@@ -92,6 +93,7 @@ const getLikedSongs = async (req, res) => {
           user.likedSongs.map(async (item) => {
             let currSong = await api.search(item, 'song');
             currSong = currSong.content[0];
+            if (currSong) console.log(currSong.videoId);
             return {
               song: currSong.name,
               artist: currSong.artist.name,

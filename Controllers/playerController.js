@@ -127,6 +127,7 @@ const getSearchResults = async (req, res) => {
 
       const user = await User.getUserInfo(payload.email);
       console.log(user.email);
+      console.log(user.email + 'searched for ' + searchString + 'song.');
 
       try {
         const result = await api.search(searchString, 'song');
