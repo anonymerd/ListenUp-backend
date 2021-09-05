@@ -26,7 +26,7 @@ const getRandomSongData = async (req, res) => {
     return randomIndex;
   }
 
-  const randomId = getRandomID(20000);
+  const randomId = getRandomID(2000000);
   console.log(randomId);
 
   const geniusAPIAuthToken =
