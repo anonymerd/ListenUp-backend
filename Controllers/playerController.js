@@ -37,17 +37,21 @@ const getSongSuggestions = async (req, res) => {
           related.map(async (item) => {
             let currSong = await api.search(item.title, 'song');
             currSong = currSong.content[0];
-            return {
-              song: currSong.name,
-              artist: currSong.artist.name,
-              thumbnail: currSong.thumbnails[1],
-              streamAddress:
-                'http://localhost:8000/api/stream/' + currSong.videoId,
-              songId: currSong.videoId,
-              isLiked: user.likedSongs.includes(item.videoId),
-            };
+            if (currSong) {
+              return {
+                song: currSong.name,
+                artist: currSong.artist.name,
+                thumbnail: currSong.thumbnails[1],
+                streamAddress:
+                  'http://localhost:8000/api/stream/' + currSong.videoId,
+                songId: currSong.videoId,
+                isLiked: user.likedSongs.includes(item.videoId),
+              };
+            }
           })
         );
+
+        suggestions.filter((song) => song != undefined);
 
         const recommendedSongs = new Map();
         for (const song of suggestions) {

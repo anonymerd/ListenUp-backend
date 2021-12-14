@@ -83,30 +83,39 @@ const getLikedSongs = async (req, res) => {
       try {
         // Getting the user info
         const user = await User.getUserInfo(payload.email);
-        console.log(user.likedSongs);
+        console.log("User's Liked songs: " + user.likedSongs);
 
         // Using Youtube Music API to fetch song data from Youtube.
         const api = new YoutubeMusicApi();
         await api.initalize();
 
-        const likedSongs = await Promise.all(
+        let likedSongs = await Promise.all(
           user.likedSongs.map(async (item) => {
             let currSong = await api.search(item, 'song');
             currSong = currSong.content[0];
-            if (currSong) console.log(currSong.videoId);
-            return {
-              song: currSong.name,
-              artist: currSong.artist.name,
-              thumbnail: currSong.thumbnails[1],
-              streamAddress:
-                'http://localhost:8000/api/stream/' + currSong.videoId,
-              songId: currSong.videoId,
-              isLiked: true,
-            };
+            if (currSong) {
+              // Showing only those songs which were available.
+              console.log(currSong.videoId);
+              return {
+                song: currSong.name,
+                artist: currSong.artist.name,
+                thumbnail: currSong.thumbnails[1],
+                streamAddress:
+                  'http://localhost:8000/api/stream/' + currSong.videoId,
+                songId: currSong.videoId,
+                isLiked: true,
+              };
+            }
           })
         );
 
-        res.json({ success: true, likedSongs: likedSongs.reverse() });
+        // Filtering undefined values
+        likedSongs = likedSongs.filter((song) => song != undefined);
+
+        res.json({
+          success: true,
+          likedSongs: likedSongs.reverse(),
+        });
       } catch (error) {
         console.error('The error is in getLikedSongs: ' + error);
         res.json({ success: false, message: error.toString() });
