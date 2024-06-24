@@ -97,12 +97,12 @@ const getLikedSongs = async (req, res) => {
               // Showing only those songs which were available.
               console.log(currSong.videoId);
               return {
-                song: currSong.name,
+                id: currSong.videoId,
+                name: currSong.name,
                 artist: currSong.artist.name,
-                thumbnail: currSong.thumbnails[1],
+                thumbnail: currSong.thumbnails[1].url,
                 streamAddress:
                   'http://localhost:8000/api/stream/' + currSong.videoId,
-                songId: currSong.videoId,
                 isLiked: true,
               };
             }
