@@ -79,6 +79,7 @@ const getSongSuggestions = async (req, res) => {
 };
 
 const streamSong = async (req, res) => {
+  console.log('inside stream song!!!');
   // TODO: Validate the songId.
 
   const songId = req.params.songId;
@@ -101,12 +102,12 @@ const streamSong = async (req, res) => {
       quality: 'highest',
     });
 
-    console.log('Stream coming from youtube', stream);
+    // console.log('Stream coming from youtube', stream);
 
     // Setting Content-Lenght header on response event of the ReadableStream object. This header is required to send partial data.
-    stream.on('response', (response) => {
-      res.setHeader('Content-length', response.headers['content-length']);
-    });
+    // stream.on('response', (response) => {
+    //   res.setHeader('Content-length', response.headers['content-length']);
+    // });
 
     // Sending the stream.
     stream.pipe(res);
